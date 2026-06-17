@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Naomi - Vintage Vibe</title>
+    <style>
+        /* Mengimpor font estetik ala Pinterest dari Google Fonts */
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght=0,400..900;1,400..900&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap');
+
+        body {
+            background-color: #f0e6d6; 
+            color: #4a3e3d; 
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start; 
+            min-height: 100vh;
+            margin: 0;
+            padding: 40px 20px;
+            box-sizing: border-box;
+            position: relative;
+        }
+
+        /* ==================== SCREEN OVERLAY & BACKGROUND (FIXED BIAR IKUT DI-SCROLL) ==================== */
+        body::after {
+            content: "";
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: transparent;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='4' viewBox='0 0 4 4'%3E%3Crect width='1' height='1' fill='%234a3e3d' opacity='0.15'/%3E%3C/svg%3E");
+            z-index: 999;
+            pointer-events: none;
+            animation: grainNoise 0.3s steps(4) infinite;
+        }
+
+        @keyframes grainNoise {
+            0% { transform: translate(0, 0); }
+            50% { transform: translate(-1%, 1%); }
+            100% { transform: translate(1%, -1%); }
+        }
+
+        .newspaper-bg-text {
+            position: fixed; /* DIKUNCI: Tetap ada saat di-scroll */
+            font-family: 'Playfair Display', serif;
+            font-size: 5rem;
+            font-weight: 900;
+            color: #4a3e3d;
+            opacity: 0.04;
+            line-height: 1.1;
+            width: 100vw;
+            height: 100vh;
+            top: 0; left: 0;
+            padding: 20px;
+            pointer-events: none;
+            user-select: none;
+            word-wrap: break-word;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        /* ==================== KUMPULAN ANIMASI DINAMIS (FIXED POSITIONS) ==================== */
+        
+        /* 1. Baris Putus-putus Bergerak */
+        .moving-line-1, .moving-line-2 {
+            position: fixed; white-space: nowrap; font-family: monospace; font-size: 1.5rem;
+            color: #b59473; opacity: 0.5; letter-spacing: 5px; pointer-events: none; z-index: 2;
+        }
+        .moving-line-1 { top: 2%; animation: jalanKiri 12s linear infinite; }
+        .moving-line-2 { bottom: 2%; animation: jalanKanan 12s linear infinite; }
+
+        @keyframes jalanKiri { 0% { transform: translateX(100%); } 100% { transform: translateX(-100%); } }
+        @keyframes jalanKanan { 0% { transform: translateX(-100%); } 100% { transform: translateX(100%); } }
+
+        /* 2. Hujan Bintang Jatuh & Daun Gugur (Objek Baru) */
+        .falling-item {
+            position: fixed; color: #b59473; font-size: 20px; opacity: 0.6;
+            pointer-events: none; animation: itemJatuh 5s linear infinite; z-index: 2;
+        }
+        .fi1 { left: 5%; animation-delay: 0s; font-size: 25px; }
+        .fi2 { left: 22%; animation-delay: 2.5s; color: #c5ac92; } /* Daun Kelopak */
+        .fi3 { right: 8%; animation-delay: 1.2s; }
+        .fi4 { right: 25%; animation-delay: 3.7s; color: #c5ac92; } /* Daun Kelopak */
+
+        @keyframes itemJatuh {
+            0% { transform: translateY(-5vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.7; }
+            90% { opacity: 0.7; }
+            100% { transform: translateY(105vh) rotate(360deg); opacity: 0; }
+        }
+
+        /* 3. Kupu-Kupu Terbang */
+        .butterfly {
+            position: fixed; font-size: 28px; opacity: 0.6; pointer-events: none;
+            animation: terbangMeliuk 7s infinite ease-in-out; z-index: 3;
+        }
+        .bf1 { top: 15%; left: 4%; animation-delay: 0s; }
+        .bf2 { top: 55%; right: 4%; animation-delay: 3.5s; }
+        .bf3 { bottom: 20%; left: 5%; animation-delay: 1.8s; }
+
+        @keyframes terbangMeliuk {
+            0%, 100% { transform: translate(0, 0) scale(1) rotate(0deg); }
+            50% { transform: translate(25px, -30px) scale(0.9) rotate(15deg); }
+        }
+
+        /* 4. Panah Bergetar & Kilauan Sparkle (Objek Baru) */
+        .vibrate-item {
+            position: fixed; font-size: 32px; color: #a37f61; opacity: 0.6;
+            pointer-events: none; animation: itemGetar 0.4s steps(2) infinite; z-index: 4;
+        }
+        .vi1 { top: 22%; left: 25%; transform: rotate(30deg); }
+        .vi2 { bottom: 45%; right: 24%; transform: rotate(210deg); }
+        .vi3 { top: 40%; left: 22%; font-size: 24px; color: #b59473; } /* Sparkle ✧ */
+        .vi4 { bottom: 25%; right: 26%; font-size: 26px; color: #b59473; } /* Sparkle ✧ */
+
+        @keyframes itemGetar {
+            0%, 100% { transform: translate(0, 0); }
+            50% { transform: translate(-2px, 3px) scale(1.03); }
+        }
+
+        /* 5. Bintang & Matahari Berputar (Objek Baru) */
+        .rotate-item {
+            position: fixed; color: #b59473; opacity: 0.5; pointer-events: none;
+            animation: putarObjek 8s linear infinite; z-index: 2;
+        }
+        .ro1 { top: 12%; right: 18%; font-size: 35px; } /* Matahari ☼ */
+        .ro2 { bottom: 12%; left: 16%; font-size: 24px; } /* Bunga ✿ */
+        .ro3 { top: 45%; right: 15%; font-size: 24px; } /* Bunga ✿ */
+
+        @keyframes putarObjek { 100% { transform: rotate(360deg); } }
+
+        /* 6. Memo & Gantung Label Melayang (Objek Baru) */
+        .floating-paper {
+            position: fixed; background-color: #faf6f0; border: 1px dashed #b59473;
+            padding: 12px; font-family: 'Playfair Display', serif; font-size: 0.85rem;
+            color: #4a3e3d; box-shadow: 4px 4px 10px rgba(0,0,0,0.05);
+            animation: melayangObjek 4s infinite ease-in-out; z-index: 3;
+        }
+        .fp1 { top: 28%; left: 2%; transform: rotate(-8deg); background-color: #e3d3bd; }
+        .fp2 { top: 70%; right: 2%; transform: rotate(12deg); } /* Tag gantung */
+        .fp3 { bottom: 35%; left: 1%; transform: rotate(5deg); font-size: 1.2rem; } /* Balok Nada ♫ */
+
+        @keyframes melayangObjek {
+            0%, 100% { transform: translateY(0) rotate(-5deg); }
+            50% { transform: translateY(-10px) rotate(5deg); }
+        }
+
+        /* 7. Selotip Washi Tape Berjalan & Gelombang (Objek Baru) */
+        .moving-tape {
+            position: fixed; left: 8%; top: 35%; width: 60px; height: 20px;
+            background-color: rgba(181, 148, 115, 0.3); border-left: 2px dashed #fff;
+            border-right: 2px dashed #fff; transform: rotate(-15deg);
+            animation: tapeGoyang 3s infinite ease-in-out; z-index: 2;
+        }
+        @keyframes tapeGoyang { 50% { transform: translateY(-5px) rotate(-10deg); } }
+
+        /* Bintang Kelap-kelip statis latar belakang */
+        .vintage-star {
+            position: fixed; font-size: 26px; color: #b59473; opacity: 0.4;
+            animation: kedip 2s infinite ease-in-out; z-index: 2;
+        }
+        .s1 { top: 8%; left: 12%; }
+        .s2 { bottom: 8%; right: 12%; }
+
+        @keyframes kedip { 0%, 100% { opacity: 0.2; } 50% { opacity: 0.9; } }
+
+
+        /* ==================== ISI KONTEN UTAMA (TETAP BISA DI-SCROLL) ==================== */
+        .nav-menu {
+            display: flex; gap: 20px; margin-bottom: 30px; position: relative; z-index: 100;
+        }
+
+        .nav-menu a {
+            text-decoration: none; color: #6b5b52; font-family: 'Playfair Display', serif;
+            font-style: italic; font-size: 1.1rem; letter-spacing: 1px; transition: all 0.3s ease;
+            border: 1px dashed #b59473; padding: 8px 16px; background-color: #faf6f0; border-radius: 6px;
+        }
+
+        .nav-menu a:hover {
+            color: #a37f61; border: 1px solid #a37f61; background-color: #fffdfa; transform: translateY(-2px);
+        }
+
+        .vintage-profile {
+            background-color: #faf6f0; border: 2px solid #b59473; padding: 40px;
+            max-width: 500px; width: 100%; box-shadow: 15px 15px 0px #dbcea9; 
+            border-radius: 12px; text-align: center; box-sizing: border-box; 
+            position: relative; z-index: 10; margin-bottom: 40px;
+        }
+
+        .washi-tape {
+            position: absolute; top: -18px; left: 35%; width: 150px; height: 35px;
+            background-color: rgba(181, 148, 115, 0.5); transform: rotate(-2deg);
+            border-left: 4px dashed #faf6f0; border-right: 4px dashed #faf6f0;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif; font-size: 2.3rem; font-weight: 400;
+            letter-spacing: 4px; margin-top: 10px; margin-bottom: 25px; color: #5c4d4c; text-transform: uppercase;
+        }
+
+        .divider { height: 2px; border-top: 2px dashed #b59473; width: 60%; margin: 0 auto 25px auto; }
+
+        .photo-frame {
+            width: 140px; height: 140px; margin: 0 auto 25px auto; border-radius: 50%; 
+            overflow: hidden; border: 4px solid #faf6f0; box-shadow: 0 6px 15px rgba(74, 62, 61, 0.2); outline: 1px solid #d1c2b0; 
+        }
+
+        .photo-frame img { width: 100%; height: 100%; object-fit: cover; }
+        .section-divider { height: 1px; border-top: 2px dashed #b59473; width: 100%; margin: 30px 0; }
+        .bio-text { font-size: 1.05rem; line-height: 1.8; color: #524645; text-align: justify; text-justify: inter-word; margin-bottom: 25px; }
+        .tags-container { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-bottom: 35px; }
+        
+        .tag {
+            font-family: 'Playfair Display', serif; font-style: italic; font-size: 0.95rem;
+            background-color: #f1eae0; color: #7a685c; padding: 6px 16px; border-radius: 20px; border: 1px dashed #b59473;
+        }
+
+        .maps-rumah { border: 2px solid #b59473; border-radius: 12px; width: 100%; height: 300px; box-shadow: 0 4px 12px rgba(0,0,0,0.05); }
+        .section-title { font-family: 'Playfair Display', serif; font-style: italic; font-size: 1.2rem; color: #6b5b52; margin-bottom: 15px; text-align: left; }
+        .section-title::before { content: "✦ "; color: #b59473; }
+        .spotify-container { border-radius: 12px; overflow: hidden; border: 2px solid #b59473; box-shadow: 0 4px 12px rgba(0,0,0,0.05); line-height: 0; }
+    </style>
+</head>
+<body>
+
+    <!-- BACKGROUND TEXT FIXED (Selalu Penuh Di Mana Saja) -->
+    <div class="newspaper-bg-text">
+        DAILY NEWS CHRONICLE VINTAGE JOURNAL RETRO DIARY PINTEREST AESTHETIC NAOMI NEWSPAPER COFFEE MEMORIES ART NOTEBOOK ABOUT NAOMI CLASS STORY DAILY STYLE VIBES
+    </div>
+
+    <!-- PITA GARIS BERGERAK FIXED -->
+    <div class="moving-line-1">- - - ✦ - - - ✦ - - - ✦ - - - ✦ - - - ✦ - - - ✦ - - - ✦ - - - ✦ - - - ✦ - - -</div>
+    <div class="moving-line-2">✦ - - - ✦ - - - ✦ - - - ✦ - - - ✦ - - - ✦ - - - ✦ - - - ✦ - - - ✦ - - - ✦ - - -</div>
+
+    <!-- 10+ OBJEK BERGERAK HEBOH (FIXED DI LAYAR) -->
+    <div class="falling-item fi1">✦</div>   <!-- Bintang Jatuh -->
+    <div class="falling-item fi2">☘</div>   <!-- Daun Kelopak Gugur -->
+    <div class="falling-item fi3">✦</div>   <!-- Bintang Jatuh -->
+    <div class="falling-item fi4">☘</div>   <!-- Daun Kelopak Gugur -->
+
+    <div class="butterfly bf1">🦋</div>      <!-- Kupu-kupu 1 -->
+    <div class="butterfly bf2">🦋</div>      <!-- Kupu-kupu 2 -->
+    <div class="butterfly bf3">🦋</div>      <!-- Kupu-kupu 3 -->
+
+    <div class="vibrate-item vi1">➔</div>    <!-- Panah Getar -->
+    <div class="vibrate-item vi2">➔</div>    <!-- Panah Getar -->
+    <div class="vibrate-item vi3">✧</div>    <!-- Coretan Sparkle Kilau -->
+    <div class="vibrate-item vi4">✧</div>    <!-- Coretan Sparkle Kilau -->
+
+    <div class="rotate-item ro1">☼</div>    <!-- Matahari Vintage Berputar -->
+    <div class="rotate-item ro2">✿</div>    <!-- Bunga Berputar -->
+    <div class="rotate-item ro3">✿</div>    <!-- Bunga Berputar 2 -->
+
+    <div class="floating-paper fp1">📌 MAN 2 Gresik</div> <!-- Catatan Tempel -->
+    <div class="floating-paper fp2">🌿 Class X-1</div>    <!-- Label Gantung -->
+    <div class="floating-paper fp3">♫ ♪</div>              <!-- Kertas Not Balok Musik -->
+    
+    <div class="moving-tape"></div>          <!-- Selotip Washi Tape Goyang -->
+
+    <div class="vintage-star s1">✦</div>
+    <div class="vintage-star s2">✦</div>
+
+    <!-- ==================== MENU DAN KARTU PROFIL ==================== -->
+    <nav class="nav-menu">
+        <a href="index.html">Home</a>
+        <a href="ulang tahun.html">My Birthday</a>
+        <a href="social media.html">Social Media</a>
+        <a href="foto faomi.html">My Photo</a>
+		<a href="memories.html">Memories</a>
+
+    </nav>
+
+    <div class="vintage-profile">
+        <div class="washi-tape"></div>
+        
+        <h1>About Naomi</h1>
+        <div class="divider"></div>
+        
+        <div class="photo-frame">
+            <img src="naomi profil.jpeg" alt="Foto Naomi">
+        </div>
+
+        <p class="bio-text">
+            Halo! Namaku <strong>Naomi Stevany Fanessa Hadi</strong>. Saat ini aku bersekolah di 
+            <em>Madrasah Aliyah Negeri 2 Gresik (MAN 2 GRESIK)</em> dan bangga menjadi bagian dari kelas X-1. 
+            Aku adalah tipe orang yang sangat menikmati interaksi sosial dalam belajar, itulah kenapa aku jauh 
+            lebih menyukai tugas kerja kelompok ketimbang harus mengerjakan tugas secara individu.
+        </p>
+
+        <div class="tags-container">
+            <span class="tag">🎵 Singing</span>
+            <span class="tag">🍳 Cooking</span>
+            <span class="tag">👥 Group Projects Lover</span>
+        </div>
+
+        <div class="section-title">📍 My Home Base</div>
+        <iframe class="maps-rumah" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d247.42557925144055!2d112.51651036745912!3d-7.148040400000002!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e77f984eadc66b7%3A0x8bcd42a868bd2495!2snomi&#39;s%20house!5e0!3m2!1sen!2sid!4v1779459166096!5m2!1sen!2sid" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+
+        <div class="section-divider"></div>
+
+        <div class="section-title">🎵 Favorite Song</div>
+        <div class="spotify-container">
+            <iframe src="https://open.spotify.com/embed/track/5y2ijHECwFYWqcAHKTZgzD?utm_source=generator" width="100%" height="152" frameborder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+        </div>
+    </div>
+
+</body>
+</html>

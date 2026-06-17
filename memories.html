@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Photo Naomi - Vintage Vibe</title>
+    <style>
+        /* Mengimpor font estetik ala Pinterest dari Google Fonts */
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap');
+
+        body {
+            background-color: #f0e6d6; /* Warna kertas koran lama serasi */
+            color: #4a3e3d; 
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            min-height: 100vh;
+            margin: 0;
+            padding: 40px 20px;
+            box-sizing: border-box;
+            position: relative;
+        }
+
+        /* ==================== SCREEN OVERLAY & BACKGROUND FIXED (ANTI-KOSONG SAAT SCROLL) ==================== */
+        body::after {
+            content: "";
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: transparent;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='4' viewBox='0 0 4 4'%3E%3Crect width='1' height='1' fill='%234a3e3d' opacity='0.15'/%3E%3C/svg%3E");
+            z-index: 999;
+            pointer-events: none;
+            animation: grainNoise 0.3s steps(4) infinite;
+        }
+
+        @keyframes grainNoise {
+            0% { transform: translate(0, 0); }
+            50% { transform: translate(-1%, 1%); }
+            100% { transform: translate(1%, -1%); }
+        }
+
+        .newspaper-bg-text {
+            position: fixed;
+            font-family: 'Playfair Display', serif;
+            font-size: 5rem;
+            font-weight: 900;
+            color: #4a3e3d;
+            opacity: 0.04;
+            line-height: 1.1;
+            width: 100vw;
+            height: 100vh;
+            top: 0; left: 0;
+            padding: 20px;
+            pointer-events: none;
+            user-select: none;
+            word-wrap: break-word;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        /* ==================== KUMPULAN TOTAL 30+ OBJEK BERGERAK HEBOH (FIXED) ==================== */
+        
+        /* running text hiasan atas bawah */
+        .moving-line-1, .moving-wave {
+            position: fixed; white-space: nowrap; font-family: monospace; font-size: 1.5rem;
+            color: #b59473; opacity: 0.5; letter-spacing: 5px; pointer-events: none; z-index: 2;
+        }
+        .moving-line-1 { top: 2%; animation: jalanKiri 14s linear infinite; }
+        .moving-wave { bottom: 2%; animation: jalanKanan 16s linear infinite; font-size: 1.2rem; }
+
+        @keyframes jalanKiri { 0% { transform: translateX(100%); } 100% { transform: translateX(-100%); } }
+        @keyframes jalanKanan { 0% { transform: translateX(-100%); } 100% { transform: translateX(100%); } }
+
+        /* 10x Hujan Bintang Jatuh & Daun Gugur */
+        .falling-item {
+            position: fixed; color: #b59473; opacity: 0.5;
+            pointer-events: none; animation: itemJatuh 6s linear infinite; z-index: 2;
+        }
+        .fi1 { left: 2%; animation-delay: 0s; font-size: 24px; }
+        .fi2 { left: 8%; animation-delay: 3s; font-size: 20px; color: #c5ac92; }
+        .fi3 { left: 14%; animation-delay: 1.5s; font-size: 22px; }
+        .fi4 { left: 20%; animation-delay: 4.5s; font-size: 18px; color: #c5ac92; }
+        .fi5 { left: 26%; animation-delay: 2s; font-size: 25px; }
+        .fi6 { right: 2%; animation-delay: 0.5s; font-size: 24px; }
+        .fi7 { right: 8%; animation-delay: 3.5s; font-size: 20px; color: #c5ac92; }
+        .fi8 { right: 14%; animation-delay: 1.8s; font-size: 22px; }
+        .fi9 { right: 20%; animation-delay: 5s; font-size: 18px; color: #c5ac92; }
+        .fi10 { right: 26%; animation-delay: 2.8s; font-size: 25px; }
+
+        @keyframes itemJatuh {
+            0% { transform: translateY(-10vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.6; }
+            90% { opacity: 0.6; }
+            100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+        }
+
+        /* 6x Kupu-Kupu Terbang Meliuk-Liuk */
+        .butterfly {
+            position: fixed; font-size: 26px; opacity: 0.6; pointer-events: none;
+            animation: terbangMeliuk 8s infinite ease-in-out; z-index: 3;
+        }
+        .bf1 { top: 15%; left: 3%; animation-delay: 0s; }
+        .bf2 { top: 45%; left: 5%; animation-delay: 4s; }
+        .bf3 { top: 75%; left: 2%; animation-delay: 2s; }
+        .bf4 { top: 25%; right: 3%; animation-delay: 5s; }
+        .bf5 { top: 55%; right: 4%; animation-delay: 1s; }
+        .bf6 { top: 85%; right: 2%; animation-delay: 3s; }
+
+        @keyframes terbangMeliuk {
+            0%, 100% { transform: translate(0, 0) rotate(0deg) scale(1); }
+            50% { transform: translate(25px, -30px) rotate(15deg) scale(0.9); }
+        }
+
+        /* 6x Coretan Kilau Sparkle & Panah Getar */
+        .vibrate-item {
+            position: fixed; color: #a37f61; opacity: 0.6;
+            pointer-events: none; animation: itemGetar 0.4s steps(2) infinite; z-index: 4;
+        }
+        .vi1 { top: 20%; left: 23%; font-size: 30px; transform: rotate(15deg); }
+        .vi2 { top: 70%; left: 24%; font-size: 28px; transform: rotate(45deg); }
+        .vi3 { top: 40%; right: 22%; font-size: 30px; transform: rotate(195deg); }
+        .vi4 { top: 80%; right: 23%; font-size: 28px; transform: rotate(220deg); }
+        .vi5 { top: 35%; left: 21%; font-size: 24px; color: #b59473; } /* Sparkle ✧ */
+        .vi6 { top: 65%; right: 21%; font-size: 24px; color: #b59473; } /* Sparkle ✧ */
+
+        @keyframes itemGetar {
+            0%, 100% { transform: translate(0, 0); }
+            50% { transform: translate(-2px, 2px) scale(1.03); }
+        }
+
+        /* 5x Matahari & Bunga Berputar */
+        .rotate-item {
+            position: fixed; color: #b59473; opacity: 0.5; pointer-events: none;
+            animation: putarObjek 10s linear infinite; z-index: 2;
+        }
+        .ro1 { top: 12%; right: 15%; font-size: 36px; } /* Matahari ☼ */
+        .ro2 { top: 88%; left: 14%; font-size: 26px; } /* Bunga ✿ */
+        .ro3 { top: 48%; right: 13%; font-size: 24px; animation-direction: reverse; } /* Bunga ❀ */
+        .ro4 { top: 30%; left: 15%; font-size: 24px; } /* Bunga ✿ */
+        .ro5 { top: 72%; right: 16%; font-size: 26px; animation-direction: reverse; } /* Bunga ❀ */
+
+        @keyframes putarObjek { 100% { transform: rotate(360deg); } }
+
+        /* 3x Spesial Kamera & Memori Melayang */
+        .photo-float-item {
+            position: fixed; opacity: 0.7; pointer-events: none;
+            animation: melayangFoto 5s infinite ease-in-out; z-index: 3;
+        }
+        .gi1 { top: 18%; right: 4%; font-size: 32px; } /* Kamera 📷 */
+        .gi2 { top: 50%; left: 3%; font-size: 30px; }  /* Klise Film 🎞️ */
+        .gi3 { top: 68%; right: 4%; font-size: 28px; } /* Papan Klip 📋 */
+
+        @keyframes melayangFoto {
+            0%, 100% { transform: translateY(0) rotate(-5deg); }
+            50% { transform: translateY(-15px) rotate(8deg); }
+        }
+
+        /* Selotip Washi Tape Tambahan di Samping Layar */
+        .washi-tape-side {
+            position: fixed; left: 6%; top: 28%; width: 65px; height: 22px;
+            background-color: rgba(181, 148, 115, 0.3); border-left: 2px dashed #fff;
+            border-right: 2px dashed #fff; transform: rotate(-12deg);
+            animation: tapeGoyang 3s infinite ease-in-out; z-index: 2;
+        }
+        @keyframes tapeGoyang { 50% { transform: translateY(-4px) rotate(-6deg); } }
+
+        /* Bintang Kelap-Kelip Standby */
+        .vintage-star {
+            position: fixed; font-size: 26px; color: #b59473; opacity: 0.4;
+            animation: kedip 2s infinite ease-in-out; z-index: 2;
+        }
+        .s1 { top: 8%; left: 11%; }
+        .s2 { bottom: 8%; right: 11%; }
+        @keyframes kedip { 0%, 100% { opacity: 0.2; } 50% { opacity: 0.9; } }
+
+
+        /* ==================== ISI KONTEN DI TENGAH (UPGRADE BALOK 3D) ==================== */
+        .nav-menu {
+            display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; margin-bottom: 30px; position: relative; z-index: 100;
+        }
+
+        .nav-menu a {
+            text-decoration: none; color: #6b5b52; font-family: 'Playfair Display', serif;
+            font-style: italic; font-size: 1.1rem; letter-spacing: 1px; transition: all 0.3s ease;
+            border: 1px dashed #b59473; padding: 8px 16px; background-color: #faf6f0; border-radius: 6px;
+        }
+
+        .nav-menu a:hover {
+            color: #a37f61; border: 1px solid #a37f61; background-color: #fffdfa; transform: translateY(-2px);
+        }
+
+        .vintage-profile {
+            background-color: #faf6f0;
+            border: 2px solid #b59473;
+            padding: 40px 20px;
+            max-width: 650px; /* Diperlebar agar susunan galeri 2 kolom makin rapi */
+            width: 100%;
+            box-shadow: 15px 15px 0px #dbcea9; /* Upgrade Efek Balok 3D Tebal */
+            border-radius: 12px;
+            text-align: center;
+            box-sizing: border-box;
+            position: relative;
+            z-index: 10;
+            margin-bottom: 50px;
+        }
+
+        .vintage-profile::before {
+            content: ''; position: absolute; top: 12px; left: 12px; right: 12px; bottom: 12px;
+            border: 1px dashed #b59473; pointer-events: none; border-radius: 6px;
+        }
+
+        /* Lakban Selotip Cokelat Utama */
+        .washi-tape-card {
+            position: absolute; top: -18px; left: 38%; width: 160px; height: 35px;
+            background-color: rgba(181, 148, 115, 0.5); transform: rotate(-2deg);
+            border-left: 4px dashed #faf6f0; border-right: 4px dashed #faf6f0;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif; font-size: 2.3rem; font-weight: 400;
+            letter-spacing: 4px; margin-top: 15px; margin-bottom: 20px; color: #5c4d4c; text-transform: uppercase;
+        }
+
+        .divider {
+            height: 2px; border-top: 2px dashed #b59473; width: 60%; margin: 0 auto 25px auto;
+        }
+
+        .bio-text {
+            font-size: 1.1rem; line-height: 1.6; color: #524645; margin-bottom: 35px; font-style: italic;
+        }
+
+        /* Layout Grid Galeri Foto */
+        .gallery-grid {
+            display: block;
+            text-align: center;
+            position: relative;
+            z-index: 20;
+        }
+
+        /* Wadah Frame Foto Polaroids Modifikasi */
+        .photo-card {
+            display: inline-block;
+            background-color: #ffffff;
+            border: 2px solid #b59473;
+            padding: 12px 12px 25px 12px; /* Area bawah sengaja agak tebal mirip kertas Polaroid */
+            margin: 15px;
+            width: 240px;
+            border-radius: 12px;
+            box-shadow: 6px 6px 0px #dbcea9; /* Efek timbul 3D mini di setiap kartu foto */
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            vertical-align: top;
+            text-align: left;
+            position: relative;
+        }
+
+        /* Tempelan Selotip Mini di Atas Setiap Foto Individu */
+        .photo-card::after {
+            content: "";
+            position: absolute;
+            top: -10px; left: 35%; width: 70px; height: 18px;
+            background-color: rgba(181, 148, 115, 0.4);
+            transform: rotate(-3deg);
+            border-left: 2px dashed #fff; border-right: 2px dashed #fff;
+        }
+
+        .photo-card:hover {
+            transform: translateY(-8px) rotate(1deg);
+            box-shadow: 12px 12px 0px #b59473;
+        }
+
+        .photo-card img {
+            width: 100%;
+            height: 240px; 
+            object-fit: cover; 
+            border-radius: 8px;
+            border: 1px solid #e6dad0;
+        }
+
+        .photo-caption {
+            font-family: 'Playfair Display', serif; font-style: italic; font-size: 1rem;
+            color: #6b5b52; margin-top: 12px; text-align: center; display: block;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- TEXT BACKGROUND KORAN JUMBO FIXED -->
+    <div class="newspaper-bg-text">
+        MY PHOTO GALLERY VINTAGE SNAPSHOTS NAOMI PORTFOLIO PICTURE MEMORIES CAPTURING LIFE LOOKBOOK DAILY OUTFIT HIGHLIGHT GRAPHIC DESIGN ART BOARD
+    </div>
+
+    <!-- PITA GARIS & GELOMBANG BERGERAK FIXED -->
+    <div class="moving-line-1">- - - ✦ - - - ✦ - - - ✦ - - - ✦ - - - ✦ - - - ✦ - - - ✦ - - - ✦ - - - ✦ - - -</div>
+    <div class="moving-wave">~ ~ ~ ✦ ~ ~ ~ ✦ ~ ~ ~ ✦ ~ ~ ~ ✦ ~ ~ ~ ✦ ~ ~ ~ ✦ ~ ~ ~ ✦ ~ ~ ~ ✦ ~ ~ ~ ✦ ~ ~ ~</div>
+
+    <!-- 30+ OBJEK BERGERAK HEBOH DI SEKELILING LAYAR (FIXED POSITIONS) -->
+    <div class="falling-item fi1">✦</div><div class="falling-item fi2">☘</div>
+    <div class="falling-item fi3">✦</div><div class="falling-item fi4">☘</div>
+    <div class="falling-item fi5">✦</div><div class="falling-item fi6">✦</div>
+    <div class="falling-item fi7">☘</div><div class="falling-item fi8">✦</div>
+    <div class="falling-item fi9">☘</div><div class="falling-item fi10">✦</div>
+
+    <div class="butterfly bf1">🦋</div><div class="butterfly bf2">🦋</div>
+    <div class="butterfly bf3">🦋</div><div class="butterfly bf4">🦋</div>
+    <div class="butterfly bf5">🦋</div><div class="butterfly bf6">🦋</div>
+
+    <div class="vibrate-item vi1">➔</div><div class="vibrate-item vi2">➔</div>
+    <div class="vibrate-item vi3">➔</div><div class="vibrate-item vi4">➔</div>
+    <div class="vibrate-item vi5">✧</div><div class="vibrate-item vi6">✧</div>
+
+    <div class="rotate-item ro1">☼</div><div class="rotate-item ro2">✿</div>
+    <div class="rotate-item ro3">❀</div><div class="rotate-item ro4">✿</div>
+    <div class="rotate-item ro5">❀</div>
+
+    <div class="photo-float-item gi1">📷</div>
+    <div class="photo-float-item gi2">🎞️</div>
+    <div class="photo-float-item gi3">📋</div>
+
+    <div class="washi-tape-side"></div>
+    <div class="vintage-star s1">✦</div><div class="vintage-star s2">✦</div>
+
+    <nav class="nav-menu">
+        <a href="index.html">Home</a>
+        <a href="naomi.html">About Naomi</a>
+        <a href="ulang tahun.html">My Birthday</a>
+        <a href="social media.html">Social Media</a>
+        <a href="foto naomi.html">My Photo</a>
+
+    </nav>
+
+    <div class="vintage-profile">
+        <div class="washi-tape-card"></div>
+        
+        <h1>My Photo</h1>
+        <div class="divider"></div>
+        
+        <p class="bio-text">
+            “Keeping Memories.”
+        </p>
+
+        <div class="gallery-grid">
+
+            <div class="photo-card">
+                <img src="mem.jpeg" alt="Foto Naomi">
+            </div>
+
+            <div class="photo-card">
+                <img src="mem (2).jpeg" alt="Foto Naomi">
+            </div>
+
+            <div class="photo-card">
+                <img src="mem (3).jpeg" alt="Foto Naomi">
+            </div>
+
+            <div class="photo-card">
+                <img src="mem (4).jpeg" alt="Foto Naomi">
+            </div>
+
+            <div class="photo-card">
+                <img src="mem (5).jpeg" alt="Foto Naomi">
+            </div>
+
+            <div class="photo-card">
+                <img src="mem (6).jpeg" alt="Foto Naomi">
+            </div>
+
+            <div class="photo-card">
+                <img src="mem (7).jpeg" alt="Foto Naomi">
+            </div>
+
+            <div class="photo-card">
+                <img src="mem (8).jpeg" alt="Foto Naomi">
+            </div>
+
+            <div class="photo-card">
+                <img src="mem (9).jpeg" alt="Foto Naomi">
+            </div>
+
+            <div class="photo-card">
+                <img src="mem (10).jpeg" alt="Foto Naomi">
+            </div>
+
+            <div class="photo-card">
+                <img src="mem (11).jpeg" alt="Foto Naomi">
+            </div>
+			<div class="photo-card">
+                <img src="mem (12).jpeg" alt="Foto Naomi">
+            </div>
+			<div class="photo-card">
+                <img src="mem (13).jpeg" alt="Foto Naomi">
+            </div>
+			<div class="photo-card">
+                <img src="mem (14).jpeg" alt="Foto Naomi">
+            </div>
+			<div class="photo-card">
+                <img src="mem (15).jpeg" alt="Foto Naomi">
+            </div>
+
+
+
+        </div>
+    </div>
+
+</body>
+</html>

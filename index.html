@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome - Vintage Vibe</title>
+    <style>
+        /* Mengimpor font estetik ala Pinterest dari Google Fonts */
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap');
+
+        body {
+            background-color: #f0e6d6; /* Warna kertas koran lama / vintage tua */
+            color: #4a3e3d; 
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            padding: 20px;
+            box-sizing: border-box;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* ==================== 1. ANIMASI EFEK FILM JADUL BERGETAR ==================== */
+        body::after {
+            content: "";
+            position: absolute;
+            top: -50%; left: -50%; right: -50%; bottom: -50%;
+            width: 200%; height: 200%;
+            background: transparent;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='4' viewBox='0 0 4 4'%3E%3Crect width='1' height='1' fill='%234a3e3d' opacity='0.15'/%3E%3C/svg%3E");
+            z-index: 999;
+            pointer-events: none;
+            animation: grainNoise 0.3s steps(4) infinite;
+        }
+
+        @keyframes grainNoise {
+            0% { transform: translate(0, 0); }
+            50% { transform: translate(-1%, 1%); }
+            100% { transform: translate(1%, -1%); }
+        }
+
+        /* ==================== 2. TEXT KORAN JUMBO BACKGROUND ==================== */
+        .newspaper-bg-text {
+            position: absolute;
+            font-family: 'Playfair Display', serif;
+            font-size: 5rem;
+            font-weight: 900;
+            color: #4a3e3d;
+            opacity: 0.05;
+            line-height: 1;
+            width: 100%;
+            height: 100%;
+            top: 0; left: 0;
+            padding: 20px;
+            pointer-events: none;
+            user-select: none;
+            word-wrap: break-word;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        /* ==================== 3. ANIMASI GARIS BERGERAK KANAN KIRI ==================== */
+        .moving-line-1 {
+            position: absolute;
+            top: 6%;
+            white-space: nowrap;
+            font-family: monospace;
+            font-size: 1.5rem;
+            color: #b59473;
+            opacity: 0.6;
+            letter-spacing: 5px;
+            pointer-events: none;
+            user-select: none;
+            animation: jalanKiri 12s linear infinite;
+            z-index: 2;
+        }
+
+        .moving-line-2 {
+            position: absolute;
+            bottom: 6%;
+            white-space: nowrap;
+            font-family: monospace;
+            font-size: 1.5rem;
+            color: #b59473;
+            opacity: 0.6;
+            letter-spacing: 5px;
+            pointer-events: none;
+            user-select: none;
+            animation: jalanHanan 12s linear infinite;
+            z-index: 2;
+        }
+
+        @keyframes jalanKiri {
+            0% { transform: translateX(100%); }
+            100% { transform: translateX(-100%); }
+        }
+
+        @keyframes jalanHanan {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+
+        /* ==================== 4. BARU: HUJAN BINTANG JATUH (MELUNCUR) ==================== */
+        .falling-star {
+            position: absolute;
+            color: #b59473;
+            font-size: 20px;
+            opacity: 0.7;
+            pointer-events: none;
+            animation: bintangJatuh 4s linear infinite;
+            z-index: 2;
+        }
+        .fs1 { left: 10%; top: -5%; animation-delay: 0s; }
+        .fs2 { left: 25%; top: -5%; animation-delay: 2s; }
+        .fs3 { right: 15%; top: -5%; animation-delay: 1s; }
+        .fs4 { right: 30%; top: -5%; animation-delay: 3s; }
+
+        @keyframes bintangJatuh {
+            0% { transform: translateY(-10px) translateX(0) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.8; }
+            90% { opacity: 0.8; }
+            100% { transform: translateY(105vh) translateX(-50px) rotate(360deg); opacity: 0; }
+        }
+
+        /* ==================== 5. BARU: KUPU-KUPU TERBANG MELIUK-LIUK ==================== */
+        .butterfly {
+            position: absolute;
+            font-size: 26px;
+            opacity: 0.6;
+            pointer-events: none;
+            animation: terbangMeliuk 6s infinite ease-in-out;
+            z-index: 3;
+        }
+        .bf1 { top: 20%; left: 8%; animation-delay: 0s; }
+        .bf2 { bottom: 25%; right: 8%; animation-delay: 3s; }
+
+        @keyframes terbangMeliuk {
+            0%, 100% { transform: translate(0, 0) scale(1) rotate(0deg); }
+            25% { transform: translate(15px, -20px) scale(1.1) rotate(10deg); }
+            50% { transform: translate(30px, 5px) scale(0.9) rotate(-10deg); }
+            75% { transform: translate(10px, 20px) scale(1.05) rotate(5deg); }
+        }
+
+        /* ==================== 6. TABURAN BINTANG KELAP-KELIP ==================== */
+        .vintage-star {
+            position: absolute;
+            font-size: 28px;
+            color: #b59473;
+            pointer-events: none;
+            user-select: none;
+            animation: kedipBintang 2s infinite ease-in-out;
+            z-index: 2;
+        }
+        .s1 { top: 18%; left: 18%; animation-delay: 0s; }
+        .s2 { top: 28%; right: 20%; animation-delay: 0.5s; font-size: 38px; }
+        .s3 { bottom: 28%; left: 18%; animation-delay: 1s; }
+        .s4 { bottom: 20%; right: 18%; animation-delay: 1.5s; }
+
+        @keyframes kedipBintang {
+            0%, 100% { opacity: 0.2; transform: scale(0.8) rotate(0deg); }
+            50% { opacity: 1; transform: scale(1.3) rotate(45deg); }
+        }
+
+        /* ==================== 7. ANIMASI BUNGA BERPUTAR ==================== */
+        .vintage-flower {
+            position: absolute;
+            font-size: 24px;
+            color: #c5ac92;
+            opacity: 0.5;
+            pointer-events: none;
+            animation: putarBunga 6s linear infinite;
+            z-index: 2;
+        }
+        .f1 { top: 12%; right: 38%; }
+        .f2 { bottom: 15%; left: 38%; }
+
+        @keyframes putarBunga {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* ==================== 8. BARU: CORETAN PANAH BERGETAR CEPAT ==================== */
+        .arrow-draw {
+            position: absolute;
+            font-size: 32px;
+            color: #a37f61;
+            opacity: 0.7;
+            pointer-events: none;
+            animation: panahGetar 0.5s steps(2) infinite;
+            z-index: 4;
+        }
+        .a1 { top: 45%; left: 30%; transform: rotate(15deg); }
+        .a2 { bottom: 45%; right: 30%; transform: rotate(195deg); }
+
+        @keyframes panahGetar {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(-3px, 2px) scale(1.05); }
+        }
+
+        /* ==================== 9. MEMO & SOBEKAN KERTAS MELAYANG ==================== */
+        .sticky-note {
+            position: absolute;
+            bottom: 15%; left: 4%;
+            background-color: #e3d3bd;
+            border: 1px dashed #b59473;
+            padding: 15px;
+            width: 100px;
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-size: 0.85rem;
+            color: #4a3e3d;
+            box-shadow: 5px 5px 10px rgba(0,0,0,0.05);
+            transform: rotate(-8deg);
+            text-align: center;
+            animation: melayang 4s infinite ease-in-out;
+            z-index: 3;
+        }
+
+        .memo-scrap {
+            position: absolute;
+            top: 15%; right: 5%;
+            background-color: #faf6f0;
+            border: 1px dashed #b59473;
+            padding: 10px 15px;
+            font-family: 'Playfair Display', serif;
+            font-size: 0.85rem;
+            color: #6b5b52;
+            transform: rotate(12deg);
+            animation: melayangMemo 5s infinite ease-in-out;
+            z-index: 3;
+        }
+
+        @keyframes melayang {
+            0%, 100% { transform: translateY(0) rotate(-8deg); }
+            50% { transform: translateY(-12px) rotate(-4deg); }
+        }
+        @keyframes melayangMemo {
+            0%, 100% { transform: translateY(0) rotate(12deg); }
+            50% { transform: translateY(10px) rotate(15deg); }
+        }
+
+        /* ==================== CONTAINER KARTU UTAMA SCRAPBOOK ==================== */
+        .vintage-card {
+            text-align: center;
+            border: 2px solid #b59473;
+            padding: 50px 40px;
+            background-color: #faf6f0;
+            box-shadow: 15px 15px 0px #dbcea9; 
+            border-radius: 12px;
+            max-width: 400px;
+            width: 100%;
+            position: relative;
+            z-index: 10;
+        }
+
+        /* SELOTIP COKELAT (WASHI TAPE) ATAS KARTU */
+        .washi-tape {
+            position: absolute;
+            top: -18px;
+            left: 30%;
+            width: 150px;
+            height: 35px;
+            background-color: rgba(181, 148, 115, 0.5);
+            transform: rotate(-3deg);
+            border-left: 4px dashed #faf6f0;
+            border-right: 4px dashed #faf6f0;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.8rem;
+            font-weight: 400;
+            letter-spacing: 5px;
+            margin-top: 10px;
+            margin-bottom: 35px;
+            color: #4a3e3d;
+            text-transform: uppercase;
+            border-bottom: 2px dashed #b59473;
+            padding-bottom: 15px;
+        }
+
+        .nav-links {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+
+        /* STYLE TOMBOL LINK PUTUS-PUTUS */
+        .nav-links a {
+            text-decoration: none;
+            color: #4a3e3d;
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-size: 1.25rem;
+            padding: 14px 20px;
+            border: 1px dashed #b59473;
+            border-radius: 8px;
+            transition: all 0.2s ease-in-out;
+            display: block;
+            background-color: #fcfaf7;
+        }
+
+        .nav-links a:hover {
+            color: #a37f61; 
+            border: 1px solid #a37f61;
+            background-color: #fffdfa;
+            transform: translateX(5px);
+        }
+
+        .nav-links a::before {
+            content: "✦ ";
+            color: #b59473;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Teks Koran Jumbo Background -->
+    <div class="newspaper-bg-text">
+        DAILY NEWS CHRONICLE VINTAGE JOURNAL RETRO DIARY PINTEREST AESTHETIC NAOMI NEWSPAPER COFFEE MEMORIES ART NOTEBOOK
+    </div>
+
+    <!-- PITA GARIS BERGERAK (ATAS & BAWAH) -->
+    <div class="moving-line-1">- - - ✦ - - - ✦ - - - ✦ - - - ✦ - - - ✦ - - - ✦ - - - ✦ - - - ✦ - - - ✦ - - -</div>
+    <div class="moving-line-2">✦ - - - ✦ - - - ✦ - - - ✦ - - - ✦ - - - ✦ - - - ✦ - - - ✦ - - - ✦ - - - ✦ - - -</div>
+
+    <!-- BARU: HUJAN BINTANG JATUH MELUNCUR -->
+    <div class="falling-star fs1">✦</div>
+    <div class="falling-star fs2">✦</div>
+    <div class="falling-star fs3">✦</div>
+    <div class="falling-star fs4">✦</div>
+
+    <!-- BARU: KUPU-KUPU TERBANG MELIUK -->
+    <div class="butterfly bf1">🦋</div>
+    <div class="butterfly bf2">🦋</div>
+
+    <!-- BARU: CORETAN PANAH MENUNJUK BERGETAR -->
+    <div class="arrow-draw a1">➔</div>
+    <div class="arrow-draw a2">➔</div>
+
+    <!-- Bintang Kelap-Kelip Pentas -->
+    <div class="vintage-star s1">✦</div>
+    <div class="vintage-star s2">✦</div>
+    <div class="vintage-star s3">✦</div>
+    <div class="vintage-star s4">✦</div>
+
+    <!-- Bunga Jadul Berputar -->
+    <div class="vintage-flower f1">✿</div>
+    <div class="vintage-flower f2">✿</div>
+
+    <!-- Sticky Note & Sobekan Kertas Melayang -->
+    <div class="sticky-note">📌 Naomi's Journal</div>
+    <div class="memo-scrap">📖 Page 10</div>
+
+    <!-- Kotak Utama Halaman -->
+    <div class="vintage-card">
+        <div class="washi-tape"></div>
+        
+        <h1>Welcome</h1>
+        
+        <div class="nav-links">
+            <a href="naomi.html">About Naomi</a>
+            <a href="ulang tahun.html">My Birthday</a>
+            <a href="social media.html">Social Media</a>
+            <a href="foto naomi.html">My Photo</a>
+            <a href="memories.html">Memories</a>
+
+        </div>
+    </div>
+
+</body>
+</html>
